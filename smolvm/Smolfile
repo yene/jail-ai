@@ -1,0 +1,11 @@
+image = "debian"
+net = true
+cpus = 2
+memory = 2048
+ports = ["8080:8080"]
+volumes = ["./:/workspace"]
+
+init = [
+  "apt-get update && apt-get install -y curl git tmux jq tree unzip ripgrep fd-find"
+  curl -fsSL https://antigravity.google/cli/install.sh | bash
+]

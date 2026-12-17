@@ -1,0 +1,41 @@
+# brew install lima
+# limactl start --name=claude-box claude-box.lima.yaml
+# limactl shell claude-box
+# limactl stop claude-box
+# limactl edit default --set '.mounts += [{"location": "/Users/red/vm-shared", "mountPoint": "/mnt/shared", "writable": true}]'
+# limactl snapshot create claude-box --tag snap1
+
+# ubuntu machine with everything needed for development: uv, python, nvm, node, npm, git
+
+vmType: vz
+cpus: 4
+memory: 8GiB
+disk: 50GiB
+images:
+  - location: https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-arm64.img
+    arch: aarch64
+mounts: []          # no access to your Mac's files
+provision:
+  - mode: system
+    script: |
+      apt-get update && apt-get install -y git curl jq unzip build-essential tmux
+  - mode: user
+    script: |
+      # install Claude CLI
+      curl -fsSL https://claude.ai/install.sh | bash
+      echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.profile && source ~/.profile
+      # install nvm nodejs
+      curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
+      export NVM_DIR="$HOME/.nvm"
+      [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+      nvm install --lts
+      # install python
+      curl -LsSf https://astral.sh/uv/install.sh | sh
+      uv python install 3.14 --default # alternative uv python update-shell
+      # install golang
+      wget https://go.dev/dl/go1.27.5.linux-amd64.tar.gz
+      tar -C /usr/local -xzf go1.27.5.linux-amd64.tar.gz
+      echo 'export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin' >> ~/.profile
+
+
+      # claude remote-control --name "lima: claude box"

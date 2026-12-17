@@ -1,0 +1,15 @@
+#cloud-config
+package_update: true
+package_upgrade: true
+packages:
+  - git
+  - curl
+  - build-essential
+  - jq
+  - dotnet-sdk-10.0
+  - docker.io
+  - nano
+  - sqlite3
+  - unzip
+
+timezone: Europe/Zurich

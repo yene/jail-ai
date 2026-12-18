@@ -1,12 +1,12 @@
 # Jailing AI
-We basically start a dedicated docker/vm/hypervisor and run AI inside.
-After some time it gets re-created, so it's kinda emphemeral.
+My favorite is starting the AI in a simple VM and then telling it to install all the tools it needs. We tell the AI that it can use docker so it doesnt need to compile projects from scratch..
+If something goes wrong we delete the VM.
 
 Important part is we give very specific access or no access to the filesystem.
 e.g. orbstack must be run with `--isolated` 
 
 # Snippets
-This is my flavor, I like these tools installed in how I would use it on my development machine.
+This is my flavor, I like these tools installed, how I would use it on my development machine.
 
 ```bash
 apt-get update
@@ -33,14 +33,14 @@ ln -sf /root/.local/bin/uv /usr/local/bin/uv
 ln -sf /root/.local/bin/uvx /usr/local/bin/uvx
 ln -sf /root/.local/bin/python /usr/local/bin/python
 
-# install dotnet
+# install dotnet, older version doesnt matter
 sudo apt install -y dotnet-sdk-10.0
 
-# install golang
+# install golang, older version doesnt matter
 sudo apt install -y golang-go
 
 # install docker
-sudo apt update && sudo apt install -y docker.io
+sudo apt install -y docker.io
 sudo usermod -aG docker $(whoami)
 
 

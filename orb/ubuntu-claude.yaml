@@ -6,10 +6,11 @@ packages:
   - curl
   - build-essential
   - jq
-  - dotnet-sdk-10.0
   - docker.io
   - nano
   - sqlite3
   - unzip
+  - tree
+  - ripgrep
 
 timezone: Europe/Zurich
